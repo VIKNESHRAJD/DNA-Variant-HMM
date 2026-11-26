@@ -1,199 +1,119 @@
-"""
-Audit the initially filtered ClinVar dataset.
-
-The audit:
-1. Checks required columns and missing values.
-2. Examines duplicate variant identifiers.
-3. Identifies identifiers associated with multiple labels or genes.
-4. Saves an audit report and a candidate dataset.
-
-Further work is still required:
-- Obtain and verify REF/ALT alleles against GRCh38.
-- Check overlapping genomic sequence windows.
-- Create and verify gene-disjoint data splits.
-"""
+"""Audit labeled ClinVar rows and write one candidate per consistent allele ID."""
 
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import pandas as pd
 
 
-INPUT_FILE = Path(
-    "data/processed/clinvar_initial/labeled.csv"
-)
+ROOT = Path(__file__).resolve().parent.parent
+INPUT = ROOT / "data/processed/clinvar_initial/labeled.csv"
+OUTPUT = ROOT / "data/processed/clinvar_audited"
 
-OUTPUT_DIR = Path(
-    "data/processed/clinvar_audited"
-)
-
-REPORT_FILE = OUTPUT_DIR / "audit_report.txt"
-CANDIDATE_FILE = OUTPUT_DIR / "candidate_variants.csv"
+ID = "#AlleleID"
+FIELDS = ["GeneSymbol", "Chromosome", "Start", "Stop", "label"]
 
 
-def main():
-    print("=" * 60)
-    print("CLINVAR DATA QUALITY AUDIT")
-    print("=" * 60)
-
-    if not INPUT_FILE.is_file():
-        raise FileNotFoundError(
-            f"Input file not found: {INPUT_FILE}"
-        )
-
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
-    # Protect previous outputs from being overwritten.
-    existing = [
-        str(path)
-        for path in [REPORT_FILE, CANDIDATE_FILE]
-        if path.exists()
-    ]
-
-    if existing:
-        raise FileExistsError(
-            "Audit output already exists. Move or rename the previous "
-            f"output before running again: {existing}"
-        )
-
-    print("\nLoading the labeled dataset...")
-
-    # Read all columns as text to preserve identifiers exactly.
+def read_candidates(path):
+    """Normalize labels, exclude inconsistent IDs, and remove repeated rows."""
     df = pd.read_csv(
-        INPUT_FILE,
+        path,
+        usecols=[ID, *FIELDS],
         dtype=str,
         keep_default_na=False,
     )
 
-    required_columns = [
-        "#AlleleID",
-        "GeneSymbol",
-        "Chromosome",
-        "Start",
-        "Stop",
-        "label",
-    ]
+    for col in [ID, *FIELDS]:
+        df[col] = df[col].str.strip()
 
-    missing_columns = [
-        column
-        for column in required_columns
-        if column not in df.columns
-    ]
+    # Accept both the older CSV labels and the corrected integer labels.
+    df["label"] = df["label"].replace({"0.0": "0", "1.0": "1"})
 
-    if missing_columns:
-        raise ValueError(
-            f"Required columns are missing: {missing_columns}"
-        )
-
-    # Remove leading and trailing spaces from key fields.
-    for column in required_columns:
-        df[column] = df[column].str.strip()
-
-    initial_rows = len(df)
-
-    # Identify missing identifiers and fields needed for the audit.
-    missing_id = df["#AlleleID"].isin(["", "-"])
+    missing_id = df[ID].isin(["", "-"])
     missing_gene = df["GeneSymbol"].isin(["", "-"])
     invalid_label = ~df["label"].isin(["0", "1"])
 
-    invalid_rows = missing_id | missing_gene | invalid_label
-
-    # Keep only rows with usable identifiers, genes, and labels.
-    valid = df.loc[~invalid_rows].copy()
-
-    # Count rows belonging to identifiers that appear more than once.
-    duplicate_rows = valid["#AlleleID"].duplicated(
-        keep=False
+    valid_site = (
+        df["Chromosome"].isin([str(i) for i in range(1, 23)] + ["X", "Y"])
+        & df["Start"].str.fullmatch(r"[1-9][0-9]*")
+        & df["Start"].eq(df["Stop"])
     )
 
-    # Identify allele IDs associated with more than one class.
-    label_counts = valid.groupby("#AlleleID")["label"].nunique()
-    conflicting_ids = set(
-        label_counts[label_counts > 1].index
-    )
-
-    # Identify allele IDs associated with more than one gene.
-    gene_counts = valid.groupby("#AlleleID")["GeneSymbol"].nunique()
-    multiple_gene_ids = set(
-        gene_counts[gene_counts > 1].index
-    )
-
-    excluded_ids = conflicting_ids | multiple_gene_ids
-
-    candidate = valid.loc[
-        ~valid["#AlleleID"].isin(excluded_ids)
-    ].copy()
-
-    # For repeated IDs with the same label and gene, keep one row.
-    # We will perform additional coordinate and allele checks later.
-    before_deduplication = len(candidate)
-
-    candidate = candidate.drop_duplicates(
-        subset=["#AlleleID"],
-        keep="first",
-    )
-
-    removed_duplicate_rows = before_deduplication - len(candidate)
-
-    candidate.to_csv(CANDIDATE_FILE, index=False)
-
-    class_counts = candidate["label"].value_counts().sort_index()
-
-    report_lines = [
-        "CLINVAR DATA QUALITY AUDIT",
-        "=" * 60,
-        f"Input file: {INPUT_FILE}",
-        f"Initial rows: {initial_rows:,}",
-        f"Rows with missing allele ID: {missing_id.sum():,}",
-        f"Rows with missing gene: {missing_gene.sum():,}",
-        f"Rows with invalid label: {invalid_label.sum():,}",
-        f"Rows failing one or more required checks: {invalid_rows.sum():,}",
-        f"Valid rows before identifier checks: {len(valid):,}",
-        (
-            "Rows with a repeated allele ID: "
-            f"{duplicate_rows.sum():,}"
-        ),
-        (
-            "Allele IDs associated with multiple labels: "
-            f"{len(conflicting_ids):,}"
-        ),
-        (
-            "Allele IDs associated with multiple genes: "
-            f"{len(multiple_gene_ids):,}"
-        ),
-        (
-            "Duplicate rows removed after exclusions: "
-            f"{removed_duplicate_rows:,}"
-        ),
-        f"Candidate rows: {len(candidate):,}",
-        (
-            "Unique genes in candidate dataset: "
-            f"{candidate['GeneSymbol'].nunique():,}"
-        ),
-        "",
-        "Candidate class counts:",
-        f"  Benign / likely benign (0): {class_counts.get('0', 0):,}",
-        (
-            "  Pathogenic / likely pathogenic (1): "
-            f"{class_counts.get('1', 0):,}"
-        ),
-        "",
-        "Note: This is a candidate dataset, not the final model input.",
-        "Allele, sequence, overlap, and split checks are still required.",
+    valid = df.loc[
+        ~(missing_id | missing_gene | invalid_label) & valid_site
     ]
 
-    report_text = "\n".join(report_lines)
+    # First remove rows that agree on ID, gene, coordinates, and label.
+    distinct = valid.drop_duplicates(subset=[ID, *FIELDS])
 
-    REPORT_FILE.write_text(
-        report_text + "\n",
-        encoding="utf-8",
+    # If an ID still appears twice, its records disagree on at least one field.
+    repeated = distinct[ID].duplicated(keep=False)
+    conflicts = distinct.loc[repeated].groupby(ID)[FIELDS].nunique()
+    candidates = distinct.loc[~repeated].copy()
+
+    stats = {
+        "original_summary_rows": len(df),
+        "missing_allele_id_rows": int(missing_id.sum()),
+        "missing_gene_rows": int(missing_gene.sum()),
+        "invalid_label_rows": int(invalid_label.sum()),
+        "invalid_site_rows": int((~valid_site).sum()),
+        "valid_rows_before_consistency_check": len(valid),
+        "repeated_rows_removed": len(valid) - len(distinct),
+        "ids_with_multiple_labels": int(conflicts["label"].gt(1).sum()),
+        "ids_with_multiple_genes": int(conflicts["GeneSymbol"].gt(1).sum()),
+        "inconsistent_allele_ids_excluded": len(conflicts),
+        "summary_candidates": len(candidates),
+    }
+
+    return candidates, stats
+
+
+def save_outputs(folder, csv_name, report_name, data, report):
+    """Finish writing the CSV and report before moving them into place."""
+    folder.mkdir(parents=True, exist_ok=True)
+
+    for name in (csv_name, report_name):
+        if (folder / name).exists():
+            raise FileExistsError(f"Previous output exists: {folder / name}")
+
+    with TemporaryDirectory(dir=folder) as tmp:
+        staged = Path(tmp)
+        data.to_csv(staged / csv_name, index=False)
+        (staged / report_name).write_text(report + "\n", encoding="utf-8")
+
+        for name in (csv_name, report_name):
+            (staged / name).replace(folder / name)
+
+
+def main():
+    print("Checking the labeled dataset...", flush=True)
+    candidates, stats = read_candidates(INPUT)
+    counts = candidates["label"].value_counts()
+
+    report = "\n".join([
+        "CLINVAR DATA QUALITY AUDIT",
+        *(f"{key}: {value:,}" for key, value in stats.items()),
+        f"Valid rows before identifier checks: {stats['valid_rows_before_consistency_check']:,}",
+        f"Candidate rows: {len(candidates):,}",
+        f"Unique genes: {candidates['GeneSymbol'].nunique():,}",
+        f"Benign / likely benign (0): {counts.get('0', 0):,}",
+        f"Pathogenic / likely pathogenic (1): {counts.get('1', 0):,}",
+    ])
+
+    print(report)
+
+    if candidates.empty:
+        raise SystemExit("No candidates passed. Check the counts above.")
+
+    save_outputs(
+        OUTPUT,
+        "candidate_variants.csv",
+        "audit_report.txt",
+        candidates,
+        report,
     )
 
-    print()
-    print(report_text)
-    print()
-    print(f"Audit report saved: {REPORT_FILE}")
-    print(f"Candidate data saved: {CANDIDATE_FILE}")
-    print("\nAudit completed.")
+    print(f"Audit completed. Files saved in {OUTPUT}")
 
 
 if __name__ == "__main__":
