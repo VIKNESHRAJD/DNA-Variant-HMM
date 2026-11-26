@@ -62,6 +62,8 @@ def read_summary():
     for column in required:
         df[column] = df[column].str.strip()
 
+    df["label"] = df["label"].replace({"0.0": "0", "1.0": "1"})
+
     original_rows = len(df)
 
     valid = (
