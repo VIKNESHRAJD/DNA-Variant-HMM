@@ -1,0 +1,263 @@
+{
+  "encoding_manifest_sha256": "27b65504da96f53f21d4dd5b8751ec3417b2050da0ca6cb855dac5031086c4c9",
+  "fit_manifest_sha256": "c11c49a4049a993f79b73ef50fb941649c079419de51bbd71ad8a9415a5d176b",
+  "classifier_indices_sha256": "fb82134fb12c91835a259fc89c9e80ac0cc7b06eeb869057af025a80a54b30d5",
+  "hmm_feature_manifest_sha256": "46bd40cfc81cf97abdd00518c65e3bf86ed9441220f162314ce953449ce0c543",
+  "stage9_mutation_sha256": "6cf64e14494ffea68b6530f5dcb99eb3efcba5662c7b4ca5c55d758773e9cf2c",
+  "stage9_selection_sha256": "9fecdaa66b758f88f300865dd72c702999032cb40633bb9c0798f17c232d8de8",
+  "primary_metric": "average_precision",
+  "best_overall": "joint_hybrid",
+  "best_hybrid": "joint_hybrid",
+  "thresholds": {
+    "joint_hybrid": 0.64726322889328,
+    "joint_cnn": 0.6462560892105103,
+    "frozen_hybrid": 0.6476655602455139,
+    "frozen_cnn": 0.6369704604148865
+  },
+  "normalization": {
+    "feature_names": [
+      "benign_ref_logp_per_base",
+      "benign_delta_logp",
+      "pathogenic_ref_logp_per_base",
+      "pathogenic_delta_logp"
+    ],
+    "mean": [
+      -1.3779531717300415,
+      -0.024343950673937798,
+      -1.3784241676330566,
+      0.007242240477353334
+    ],
+    "scale": [
+      0.011349976994097233,
+      0.18080450594425201,
+      0.01141784805804491,
+      0.2655455470085144
+    ],
+    "rows": 806019
+  },
+  "ablation_differences": {
+    "frozen_hmm_gain": 0.00033606233710226086,
+    "joint_hmm_gain": 0.0009732271352864696,
+    "hybrid_finetuning_gain": 0.006732244202508619,
+    "cnn_finetuning_gain": 0.0060950794043244105
+  },
+  "models": {
+    "frozen_cnn": {
+      "config": {
+        "encoding_manifest_sha256": "27b65504da96f53f21d4dd5b8751ec3417b2050da0ca6cb855dac5031086c4c9",
+        "fit_manifest_sha256": "c11c49a4049a993f79b73ef50fb941649c079419de51bbd71ad8a9415a5d176b",
+        "classifier_indices_sha256": "fb82134fb12c91835a259fc89c9e80ac0cc7b06eeb869057af025a80a54b30d5",
+        "hmm_feature_manifest_sha256": "46bd40cfc81cf97abdd00518c65e3bf86ed9441220f162314ce953449ce0c543",
+        "stage9_mutation_sha256": "6cf64e14494ffea68b6530f5dcb99eb3efcba5662c7b4ca5c55d758773e9cf2c",
+        "stage9_selection_sha256": "9fecdaa66b758f88f300865dd72c702999032cb40633bb9c0798f17c232d8de8",
+        "mode": "frozen_cnn",
+        "batch": 256,
+        "epochs": 8,
+        "patience": 3,
+        "head_lr": 0.001,
+        "encoder_lr": 0.0001,
+        "weight_decay": 0.0001,
+        "min_delta": 0.0001,
+        "seed": 42,
+        "normalization": {
+          "feature_names": [
+            "benign_ref_logp_per_base",
+            "benign_delta_logp",
+            "pathogenic_ref_logp_per_base",
+            "pathogenic_delta_logp"
+          ],
+          "mean": [
+            -1.3779531717300415,
+            -0.024343950673937798,
+            -1.3784241676330566,
+            0.007242240477353334
+          ],
+          "scale": [
+            0.011349976994097233,
+            0.18080450594425201,
+            0.01141784805804491,
+            0.2655455470085144
+          ],
+          "rows": 806019
+        },
+        "source_code_sha256": "fe289966b7a664feaa355f20436c63c857b43061b87972819914c44eea6c69d2",
+        "model_code_sha256": "31211f0d495bd3372a1fc9fe6aa357a5cc26f5c75573e19e71eb7843209361fa",
+        "stage9_code_sha256": "87597d60efd22798e42a3eb55d22dd1bda204ce95a0e98218cfc5a765f318735",
+        "cnn_code_sha256": "ad32222f32217bbf4952203f332f33d4903017f62fb941afbf783012e8218eeb",
+        "cache_sha256": "91d12687e13806483930699e19a27a1218979d6af19dec4967471feb0f5bc452"
+      },
+      "best_epoch": 8,
+      "best_validation_ap": 0.5049558946355095,
+      "epochs_completed": 8,
+      "best_sha256": "e55602a14a3b9d915598bc48581f22ca64895493dd4affc5c8b2a14f756d7fe4",
+      "history_sha256": "19a2fee51af71b6673a7af2ce1a9f243e56e52f0b237c18c0fadcd9c8afd51ca",
+      "checkpoint_sha256": "b01674001b337133835df8238d888f72e6a86d2dbb55e483fbfabeef3f0c3046",
+      "python": "3.15.2",
+      "torch_version": "2.15.0",
+      "test_evaluated": false
+    },
+    "frozen_hybrid": {
+      "config": {
+        "encoding_manifest_sha256": "27b65504da96f53f21d4dd5b8751ec3417b2050da0ca6cb855dac5031086c4c9",
+        "fit_manifest_sha256": "c11c49a4049a993f79b73ef50fb941649c079419de51bbd71ad8a9415a5d176b",
+        "classifier_indices_sha256": "fb82134fb12c91835a259fc89c9e80ac0cc7b06eeb869057af025a80a54b30d5",
+        "hmm_feature_manifest_sha256": "46bd40cfc81cf97abdd00518c65e3bf86ed9441220f162314ce953449ce0c543",
+        "stage9_mutation_sha256": "6cf64e14494ffea68b6530f5dcb99eb3efcba5662c7b4ca5c55d758773e9cf2c",
+        "stage9_selection_sha256": "9fecdaa66b758f88f300865dd72c702999032cb40633bb9c0798f17c232d8de8",
+        "mode": "frozen_hybrid",
+        "batch": 256,
+        "epochs": 8,
+        "patience": 3,
+        "head_lr": 0.001,
+        "encoder_lr": 0.0001,
+        "weight_decay": 0.0001,
+        "min_delta": 0.0001,
+        "seed": 42,
+        "normalization": {
+          "feature_names": [
+            "benign_ref_logp_per_base",
+            "benign_delta_logp",
+            "pathogenic_ref_logp_per_base",
+            "pathogenic_delta_logp"
+          ],
+          "mean": [
+            -1.3779531717300415,
+            -0.024343950673937798,
+            -1.3784241676330566,
+            0.007242240477353334
+          ],
+          "scale": [
+            0.011349976994097233,
+            0.18080450594425201,
+            0.01141784805804491,
+            0.2655455470085144
+          ],
+          "rows": 806019
+        },
+        "source_code_sha256": "fe289966b7a664feaa355f20436c63c857b43061b87972819914c44eea6c69d2",
+        "model_code_sha256": "31211f0d495bd3372a1fc9fe6aa357a5cc26f5c75573e19e71eb7843209361fa",
+        "stage9_code_sha256": "87597d60efd22798e42a3eb55d22dd1bda204ce95a0e98218cfc5a765f318735",
+        "cnn_code_sha256": "ad32222f32217bbf4952203f332f33d4903017f62fb941afbf783012e8218eeb",
+        "cache_sha256": "91d12687e13806483930699e19a27a1218979d6af19dec4967471feb0f5bc452"
+      },
+      "best_epoch": 8,
+      "best_validation_ap": 0.5052919569726118,
+      "epochs_completed": 8,
+      "best_sha256": "42ffa07ab218106c95e4996c332b50a37816b11b0df7fb93c203082e8ed5e532",
+      "history_sha256": "c94c0f451c225b378dc94dbd1e4493633a3a800f1e6a4e57a5ab862bbcc7fda4",
+      "checkpoint_sha256": "9dd697d12bc59727b8dd7010c93bf4a753dfcdf517f420f2b2f566bc02f9be0a",
+      "python": "3.15.2",
+      "torch_version": "2.15.0",
+      "test_evaluated": false
+    },
+    "joint_cnn": {
+      "config": {
+        "encoding_manifest_sha256": "27b65504da96f53f21d4dd5b8751ec3417b2050da0ca6cb855dac5031086c4c9",
+        "fit_manifest_sha256": "c11c49a4049a993f79b73ef50fb941649c079419de51bbd71ad8a9415a5d176b",
+        "classifier_indices_sha256": "fb82134fb12c91835a259fc89c9e80ac0cc7b06eeb869057af025a80a54b30d5",
+        "hmm_feature_manifest_sha256": "46bd40cfc81cf97abdd00518c65e3bf86ed9441220f162314ce953449ce0c543",
+        "stage9_mutation_sha256": "6cf64e14494ffea68b6530f5dcb99eb3efcba5662c7b4ca5c55d758773e9cf2c",
+        "stage9_selection_sha256": "9fecdaa66b758f88f300865dd72c702999032cb40633bb9c0798f17c232d8de8",
+        "mode": "joint_cnn",
+        "batch": 256,
+        "epochs": 8,
+        "patience": 3,
+        "head_lr": 0.001,
+        "encoder_lr": 0.0001,
+        "weight_decay": 0.0001,
+        "min_delta": 0.0001,
+        "seed": 42,
+        "normalization": {
+          "feature_names": [
+            "benign_ref_logp_per_base",
+            "benign_delta_logp",
+            "pathogenic_ref_logp_per_base",
+            "pathogenic_delta_logp"
+          ],
+          "mean": [
+            -1.3779531717300415,
+            -0.024343950673937798,
+            -1.3784241676330566,
+            0.007242240477353334
+          ],
+          "scale": [
+            0.011349976994097233,
+            0.18080450594425201,
+            0.01141784805804491,
+            0.2655455470085144
+          ],
+          "rows": 806019
+        },
+        "source_code_sha256": "fe289966b7a664feaa355f20436c63c857b43061b87972819914c44eea6c69d2",
+        "model_code_sha256": "31211f0d495bd3372a1fc9fe6aa357a5cc26f5c75573e19e71eb7843209361fa",
+        "stage9_code_sha256": "87597d60efd22798e42a3eb55d22dd1bda204ce95a0e98218cfc5a765f318735",
+        "cnn_code_sha256": "ad32222f32217bbf4952203f332f33d4903017f62fb941afbf783012e8218eeb",
+        "cache_sha256": null
+      },
+      "best_epoch": 8,
+      "best_validation_ap": 0.5110509740398339,
+      "epochs_completed": 8,
+      "best_sha256": "5a4e1cb6194d5607a61c0db24604764c1e48277fb0438f8f001c1c0d7d47e362",
+      "history_sha256": "bd927ab50db03f22b95dc4d1881d9094e460d39f9aaa91e93423fb7631751638",
+      "checkpoint_sha256": "ce85599741606885c5c8535d08b71083f7fd5a453e73271b4bf9158b265dcc61",
+      "python": "3.15.2",
+      "torch_version": "2.15.0",
+      "test_evaluated": false
+    },
+    "joint_hybrid": {
+      "config": {
+        "encoding_manifest_sha256": "27b65504da96f53f21d4dd5b8751ec3417b2050da0ca6cb855dac5031086c4c9",
+        "fit_manifest_sha256": "c11c49a4049a993f79b73ef50fb941649c079419de51bbd71ad8a9415a5d176b",
+        "classifier_indices_sha256": "fb82134fb12c91835a259fc89c9e80ac0cc7b06eeb869057af025a80a54b30d5",
+        "hmm_feature_manifest_sha256": "46bd40cfc81cf97abdd00518c65e3bf86ed9441220f162314ce953449ce0c543",
+        "stage9_mutation_sha256": "6cf64e14494ffea68b6530f5dcb99eb3efcba5662c7b4ca5c55d758773e9cf2c",
+        "stage9_selection_sha256": "9fecdaa66b758f88f300865dd72c702999032cb40633bb9c0798f17c232d8de8",
+        "mode": "joint_hybrid",
+        "batch": 256,
+        "epochs": 8,
+        "patience": 3,
+        "head_lr": 0.001,
+        "encoder_lr": 0.0001,
+        "weight_decay": 0.0001,
+        "min_delta": 0.0001,
+        "seed": 42,
+        "normalization": {
+          "feature_names": [
+            "benign_ref_logp_per_base",
+            "benign_delta_logp",
+            "pathogenic_ref_logp_per_base",
+            "pathogenic_delta_logp"
+          ],
+          "mean": [
+            -1.3779531717300415,
+            -0.024343950673937798,
+            -1.3784241676330566,
+            0.007242240477353334
+          ],
+          "scale": [
+            0.011349976994097233,
+            0.18080450594425201,
+            0.01141784805804491,
+            0.2655455470085144
+          ],
+          "rows": 806019
+        },
+        "source_code_sha256": "fe289966b7a664feaa355f20436c63c857b43061b87972819914c44eea6c69d2",
+        "model_code_sha256": "31211f0d495bd3372a1fc9fe6aa357a5cc26f5c75573e19e71eb7843209361fa",
+        "stage9_code_sha256": "87597d60efd22798e42a3eb55d22dd1bda204ce95a0e98218cfc5a765f318735",
+        "cnn_code_sha256": "ad32222f32217bbf4952203f332f33d4903017f62fb941afbf783012e8218eeb",
+        "cache_sha256": null
+      },
+      "best_epoch": 8,
+      "best_validation_ap": 0.5120242011751204,
+      "epochs_completed": 8,
+      "best_sha256": "c68a871e50cb7df58b4c0f4a95b51c81c4dda6b6ca6371482c23712ec681e6de",
+      "history_sha256": "d17ca0fc195b5fbcc58fe2da55250a2553ddfb76badf45a111145def6843dc3a",
+      "checkpoint_sha256": "0839fbde8c25f30ecb7f4194f6a775f7183d1506b3db4c4c76c31fb03cb9f154",
+      "python": "3.15.2",
+      "torch_version": "2.15.0",
+      "test_evaluated": false
+    }
+  },
+  "test_evaluated": false
+}

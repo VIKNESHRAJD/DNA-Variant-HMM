@@ -1,0 +1,18 @@
+STAGE 10 — HYBRID VALIDATION EVALUATION
+Matched fitting rows: 806,019
+Validation rows: 229,158
+Validation prevalence: 0.129758
+        model  average_precision  roc_auc  balanced_accuracy  precision   recall       f1      mcc
+ joint_hybrid           0.512024 0.834527           0.725078   0.464938 0.543400 0.501116 0.421730
+    joint_cnn           0.511051 0.834390           0.726124   0.458060 0.549117 0.499472 0.419313
+frozen_hybrid           0.505292 0.832282           0.724678   0.447190 0.550900 0.493656 0.412043
+   frozen_cnn           0.504956 0.831654           0.729653   0.437604 0.568186 0.494418 0.412364
+frozen_hmm_gain: +0.000336
+joint_hmm_gain: +0.000973
+hybrid_finetuning_gain: +0.006732
+cnn_finetuning_gain: +0.006095
+Best overall: joint_hybrid
+Best hybrid: joint_hybrid
+Validation-selected thresholds are exploratory.
+Test dataset evaluated: NO
+FINAL STATUS: PASS

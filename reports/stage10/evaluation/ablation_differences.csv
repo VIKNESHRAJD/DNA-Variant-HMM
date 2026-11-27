@@ -1,0 +1,5 @@
+comparison,delta_ap
+frozen_hmm_gain,0.00033606233710226086
+joint_hmm_gain,0.0009732271352864696
+hybrid_finetuning_gain,0.006732244202508619
+cnn_finetuning_gain,0.0060950794043244105
