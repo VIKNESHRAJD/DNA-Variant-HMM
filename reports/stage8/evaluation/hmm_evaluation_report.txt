@@ -1,0 +1,21 @@
+DNA VARIANT HMM — STAGE 8 EVALUATION
+============================================================
+HMM fitting pool: 269,003
+Classifier fitting pool: 806,019
+HMM samples per class: 12,000
+Shared internal fitting groups: 0
+Validation records: 229,158
+Validation prevalence: 0.129758
+Primary metric: Average Precision
+
+               model  average_precision  roc_auc  accuracy  balanced_accuracy  precision   recall       f1      mcc  threshold
+ statistical_matched           0.202550 0.636421  0.586019           0.606690   0.183432 0.634606 0.284600 0.144162   0.471868
+statistical_plus_hmm           0.202305 0.637402  0.638429           0.604380   0.192332 0.558399 0.286116 0.144771   0.490740
+            hmm_only           0.147014 0.545927  0.365224           0.526519   0.138336 0.744342 0.233310 0.038825   0.475572
+
+AP difference (statistical + HMM minus matched statistical): -0.000245
+Best matched model: statistical_matched
+Stage 7 full-training baselines copied for context only (different fitting sizes).
+Thresholds selected on validation; scores are not clinically calibrated.
+Test dataset evaluated: NO
+FINAL STATUS: PASS

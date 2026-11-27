@@ -1,0 +1,93 @@
+{
+  "encoding_manifest_sha256": "27b65504da96f53f21d4dd5b8751ec3417b2050da0ca6cb855dac5031086c4c9",
+  "fit_manifest_sha256": "c11c49a4049a993f79b73ef50fb941649c079419de51bbd71ad8a9415a5d176b",
+  "feature_manifest_sha256": "46bd40cfc81cf97abdd00518c65e3bf86ed9441220f162314ce953449ce0c543",
+  "classifier_training_rows": 806019,
+  "sklearn_version": "1.9.1",
+  "models": {
+    "statistical_matched": {
+      "sha256": "1432ddd6e7f293715b060c8053151b0189b100bc892c669826e7bc4c3b7a4ce7",
+      "threshold": 0.471868097782135,
+      "feature_names": [
+        "sub_A_to_C",
+        "sub_A_to_G",
+        "sub_A_to_T",
+        "sub_C_to_A",
+        "sub_C_to_G",
+        "sub_C_to_T",
+        "sub_G_to_A",
+        "sub_G_to_C",
+        "sub_G_to_T",
+        "sub_T_to_A",
+        "sub_T_to_C",
+        "sub_T_to_G",
+        "is_transition",
+        "reference_gc",
+        "alternate_gc",
+        "delta_gc",
+        "reference_local_gc",
+        "alternate_local_gc",
+        "delta_local_gc",
+        "left_neighbor_A",
+        "left_neighbor_C",
+        "left_neighbor_G",
+        "left_neighbor_T",
+        "right_neighbor_A",
+        "right_neighbor_C",
+        "right_neighbor_G",
+        "right_neighbor_T"
+      ]
+    },
+    "hmm_only": {
+      "sha256": "5b3e9430f917e95eb19ced0b992c6386b7fff9e7399b82899cd0a94822a9cc9b",
+      "threshold": 0.47557204961776733,
+      "feature_names": [
+        "benign_ref_logp_per_base",
+        "benign_delta_logp",
+        "pathogenic_ref_logp_per_base",
+        "pathogenic_delta_logp"
+      ]
+    },
+    "statistical_plus_hmm": {
+      "sha256": "57d7b933928939e62d6c0b09b80e4f9b1f3342b594124c447d204c7846bedf43",
+      "threshold": 0.4907401502132416,
+      "feature_names": [
+        "sub_A_to_C",
+        "sub_A_to_G",
+        "sub_A_to_T",
+        "sub_C_to_A",
+        "sub_C_to_G",
+        "sub_C_to_T",
+        "sub_G_to_A",
+        "sub_G_to_C",
+        "sub_G_to_T",
+        "sub_T_to_A",
+        "sub_T_to_C",
+        "sub_T_to_G",
+        "is_transition",
+        "reference_gc",
+        "alternate_gc",
+        "delta_gc",
+        "reference_local_gc",
+        "alternate_local_gc",
+        "delta_local_gc",
+        "left_neighbor_A",
+        "left_neighbor_C",
+        "left_neighbor_G",
+        "left_neighbor_T",
+        "right_neighbor_A",
+        "right_neighbor_C",
+        "right_neighbor_G",
+        "right_neighbor_T",
+        "benign_ref_logp_per_base",
+        "benign_delta_logp",
+        "pathogenic_ref_logp_per_base",
+        "pathogenic_delta_logp"
+      ]
+    }
+  },
+  "evaluation_split": "validation",
+  "primary_metric": "average_precision",
+  "test_evaluated": false,
+  "matched_ap_difference": -0.0002448640619186204
+}

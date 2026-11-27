@@ -1,0 +1,41 @@
+{
+  "encoding_manifest_sha256": "27b65504da96f53f21d4dd5b8751ec3417b2050da0ca6cb855dac5031086c4c9",
+  "fit_manifest_sha256": "c11c49a4049a993f79b73ef50fb941649c079419de51bbd71ad8a9415a5d176b",
+  "feature_names": [
+    "benign_ref_logp_per_base",
+    "benign_alt_logp_per_base",
+    "benign_delta_logp",
+    "pathogenic_ref_logp_per_base",
+    "pathogenic_alt_logp_per_base",
+    "pathogenic_delta_logp"
+  ],
+  "classifier_columns": [
+    0,
+    2,
+    3,
+    5
+  ],
+  "splits": {
+    "train": {
+      "rows": 1075022,
+      "shape": [
+        1075022,
+        6
+      ],
+      "dtype": "float32",
+      "sha256": "ec4153eac1e18d72a83a79e61adc1d090997033ef09433efaa7c85d556224e1e",
+      "source_rows_sha256": "75f80f465b360037fc1e6ce01413b1eb5119e9d67e13517c47c9faa35a3ad6b7"
+    },
+    "validation": {
+      "rows": 229158,
+      "shape": [
+        229158,
+        6
+      ],
+      "dtype": "float32",
+      "sha256": "eafa533e4cf575f4c5c85058b286e191f666e029ce752e0f4a2bdeda27f10986",
+      "source_rows_sha256": "b445a03dd19c5a0c50f2200c4c1c62d0acfd942def7196e3dca0cad1bb49f5fc"
+    }
+  },
+  "test_processed": false
+}
