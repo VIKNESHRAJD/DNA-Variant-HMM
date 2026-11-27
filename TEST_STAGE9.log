@@ -1,0 +1,32 @@
+[PASS] Encodings, embedding, logits, weighted loss and gradients
+Classifier fitting pool: 36; HMM pool excluded: 12
+Validation records: 20
+Class counts: [18, 18]; weights: [1.0, 1.0]
+Stage 8 group partition provenance: PASS | Test dataset read: NO
+basic: device=cpu; parameters=8,377
+Resuming after epoch 1; device=cpu
+basic: device=cpu; parameters=8,377
+Epoch 2: train BCE=0.687813 | val AP=0.515551 | val AUC=0.380000 | stale=1
+basic: best epoch=1; best validation AP=0.544349
+FINAL TRAINING STATUS: PASS
+mutation: device=cpu; parameters=9,217
+Epoch 1: train BCE=0.692163 | val AP=0.768521 | val AUC=0.720000 | stale=0
+Epoch 2: train BCE=0.689614 | val AP=0.847467 | val AUC=0.840000 | stale=0
+mutation: best epoch=2; best validation AP=0.847467
+FINAL TRAINING STATUS: PASS
+basic: validation AP=0.544349; AUC=0.350000
+mutation: validation AP=0.847467; AUC=0.840000
+STAGE 9 — CNN VALIDATION EVALUATION
+Matched fitting rows: 36
+Validation rows: 20
+Validation prevalence: 0.500000
+   model  average_precision  roc_auc  accuracy  balanced_accuracy  precision   recall       f1      mcc  threshold
+mutation           0.847467 0.840000  0.850000           0.850000   0.818182 0.900000 0.857143 0.703526   0.533352
+   basic           0.544349 0.350000  0.500000           0.500000   0.500000 1.000000 0.666667 0.000000   0.502523
+Mutation-aware minus basic AP: +0.303118
+Best CNN: mutation
+Validation-selected thresholds are exploratory.
+Test dataset evaluated: NO
+FINAL STATUS: PASS
+
+SYNTHETIC END-TO-END STATUS: PASS
