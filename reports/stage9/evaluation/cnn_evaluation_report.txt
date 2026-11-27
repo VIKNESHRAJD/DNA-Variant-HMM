@@ -1,0 +1,12 @@
+STAGE 9 — CNN VALIDATION EVALUATION
+Matched fitting rows: 806,019
+Validation rows: 229,158
+Validation prevalence: 0.129758
+   model  average_precision  roc_auc  accuracy  balanced_accuracy  precision   recall       f1      mcc  threshold
+mutation           0.498194 0.829712  0.849973           0.725909   0.438641 0.558366 0.491315 0.408866   0.617829
+   basic           0.478966 0.822836  0.846573           0.716516   0.427853 0.540878 0.477772 0.392956   0.661583
+Mutation-aware minus basic AP: +0.019228
+Best CNN: mutation
+Validation-selected thresholds are exploratory.
+Test dataset evaluated: NO
+FINAL STATUS: PASS

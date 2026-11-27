@@ -1,0 +1,28 @@
+{
+  "config": {
+    "mode": "basic",
+    "batch": 256,
+    "epochs": 8,
+    "patience": 3,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "seed": 42,
+    "min_delta": 0.0001,
+    "source_code_sha256": "87597d60efd22798e42a3eb55d22dd1bda204ce95a0e98218cfc5a765f318735",
+    "model_code_sha256": "ad32222f32217bbf4952203f332f33d4903017f62fb941afbf783012e8218eeb",
+    "encoding_manifest_sha256": "27b65504da96f53f21d4dd5b8751ec3417b2050da0ca6cb855dac5031086c4c9",
+    "fit_manifest_sha256": "c11c49a4049a993f79b73ef50fb941649c079419de51bbd71ad8a9415a5d176b",
+    "classifier_indices_sha256": "fb82134fb12c91835a259fc89c9e80ac0cc7b06eeb869057af025a80a54b30d5"
+  },
+  "best_epoch": 8,
+  "best_validation_ap": 0.47896581252920745,
+  "epochs_completed": 8,
+  "stopped_early": false,
+  "best_sha256": "8ca0dc9330247365b51608b68ba4df6f62ddaf63741afb41ee48671bd35f641d",
+  "checkpoint_sha256": "ca3e970630afa288d02851b470371ca44e432143ac755ac8250f5fbdb9c96c10",
+  "history_sha256": "941a9173a355d6367aa4589691e97529d5f757ebc2c0cf6fbb0d00a944eb29ef",
+  "torch_version": "2.15.0",
+  "device": "mps",
+  "python": "3.15.2",
+  "test_evaluated": false
+}

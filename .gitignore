@@ -22,3 +22,6 @@ results/
 # Trained machine learning models
 artifacts/
 *.joblib
+*.pt
+*.pth
+
