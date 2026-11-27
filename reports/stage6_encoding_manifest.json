@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "window_size": 201,
+  "centre_index": 100,
+  "nucleotide_mapping": {
+    "A": 0,
+    "C": 1,
+    "G": 2,
+    "T": 3
+  },
+  "feature_names": [
+    "sub_A_to_C",
+    "sub_A_to_G",
+    "sub_A_to_T",
+    "sub_C_to_A",
+    "sub_C_to_G",
+    "sub_C_to_T",
+    "sub_G_to_A",
+    "sub_G_to_C",
+    "sub_G_to_T",
+    "sub_T_to_A",
+    "sub_T_to_C",
+    "sub_T_to_G",
+    "is_transition",
+    "reference_gc",
+    "alternate_gc",
+    "delta_gc",
+    "reference_local_gc",
+    "alternate_local_gc",
+    "delta_local_gc",
+    "left_neighbor_A",
+    "left_neighbor_C",
+    "left_neighbor_G",
+    "left_neighbor_T",
+    "right_neighbor_A",
+    "right_neighbor_C",
+    "right_neighbor_G",
+    "right_neighbor_T"
+  ],
+  "cnn_channels": 13,
+  "total_records": 1535029,
+  "numpy_version": "2.5.5",
+  "pandas_version": "3.1.1",
+  "stage5_report_sha256": "a58c19a28a01604e096d7000f4c3c41616ecdedbc7cb6f84b78f2ad73d3d7a8a",
+  "splits": {
+    "train": {
+      "records": 1075022,
+      "benign": 936310,
+      "pathogenic": 138712,
+      "input_sha256": "adbb357df26d2ad2039fa2ffb3ee69fb0e9f3bf93faa43f2fbc57c8abedaf189",
+      "files": {
+        "reference": {
+          "shape": [
+            1075022,
+            201
+          ],
+          "dtype": "uint8",
+          "bytes": 216079550,
+          "sha256": "ef4bc074a9c790ac56318be396bb75f5d0da93c0cc761cebd88b70a54665d003"
+        },
+        "alternate": {
+          "shape": [
+            1075022,
+            201
+          ],
+          "dtype": "uint8",
+          "bytes": 216079550,
+          "sha256": "8b33164082aa8014e5b94a758f5bd7f5ded67185f34cdf65b0799ac9062c79ec"
+        },
+        "features": {
+          "shape": [
+            1075022,
+            27
+          ],
+          "dtype": "float32",
+          "bytes": 116102504,
+          "sha256": "32fc133c71a2fc8faa3177a39bb728d0c544602d806b8fb3d0c26faea607c6e2"
+        },
+        "labels": {
+          "shape": [
+            1075022
+          ],
+          "dtype": "uint8",
+          "bytes": 1075150,
+          "sha256": "36d8e1a49ec8900f46bbde0f8f7ca88ff0f7f35036a2ab7383d89a68e2e6c8ec"
+        },
+        "allele_ids": {
+          "shape": [
+            1075022
+          ],
+          "dtype": "int64",
+          "bytes": 8600304,
+          "sha256": "9a2a74e7bbe35c13f29bc76a35bf912fd696a8c97b04c6a23d4003f97a9c990d"
+        },
+        "source_rows": {
+          "shape": [
+            1075022
+          ],
+          "dtype": "int64",
+          "bytes": 8600304,
+          "sha256": "75f80f465b360037fc1e6ce01413b1eb5119e9d67e13517c47c9faa35a3ad6b7"
+        }
+      }
+    },
+    "validation": {
+      "records": 229158,
+      "benign": 199423,
+      "pathogenic": 29735,
+      "input_sha256": "5e2e0455f405b5b04888fae7a2093012b94093ac652c5c3cda00b5b4126ba7c9",
+      "files": {
+        "reference": {
+          "shape": [
+            229158,
+            201
+          ],
+          "dtype": "uint8",
+          "bytes": 46060886,
+          "sha256": "3185aecadf4844093c87a915768f4a5bc91dc245f7fa9f43fbedcd040aeaf27c"
+        },
+        "alternate": {
+          "shape": [
+            229158,
+            201
+          ],
+          "dtype": "uint8",
+          "bytes": 46060886,
+          "sha256": "59498c80f40b7409b66d5ffa2fa8b54e00e2f05b0471c66bc07ef815f1e89a15"
+        },
+        "features": {
+          "shape": [
+            229158,
+            27
+          ],
+          "dtype": "float32",
+          "bytes": 24749192,
+          "sha256": "ee524ed58f585f417e08e306235d04621abd4b7431851e10787273e760e816a6"
+        },
+        "labels": {
+          "shape": [
+            229158
+          ],
+          "dtype": "uint8",
+          "bytes": 229286,
+          "sha256": "e138517a3bf422c0e3db6565b31383e76cae309d61c4ff5a299ad7c16dd39b95"
+        },
+        "allele_ids": {
+          "shape": [
+            229158
+          ],
+          "dtype": "int64",
+          "bytes": 1833392,
+          "sha256": "609d5528326dfc6364fdbdf991a40c1be5135cb5bb7c44a98691ead0e8a7d240"
+        },
+        "source_rows": {
+          "shape": [
+            229158
+          ],
+          "dtype": "int64",
+          "bytes": 1833392,
+          "sha256": "b445a03dd19c5a0c50f2200c4c1c62d0acfd942def7196e3dca0cad1bb49f5fc"
+        }
+      }
+    },
+    "test": {
+      "records": 230849,
+      "benign": 201791,
+      "pathogenic": 29058,
+      "input_sha256": "81387fbf5859f5765e1ccd36aba1d0ff1402030131984142a3fe994422dc87bf",
+      "files": {
+        "reference": {
+          "shape": [
+            230849,
+            201
+          ],
+          "dtype": "uint8",
+          "bytes": 46400777,
+          "sha256": "92210e7140c7397fe3c1f149835b257f8717d709f9b06d6f5d4b9082626f2535"
+        },
+        "alternate": {
+          "shape": [
+            230849,
+            201
+          ],
+          "dtype": "uint8",
+          "bytes": 46400777,
+          "sha256": "3db3660366ed0b4721bc6b039b26280e7058d8c23e75670fd56369895b739465"
+        },
+        "features": {
+          "shape": [
+            230849,
+            27
+          ],
+          "dtype": "float32",
+          "bytes": 24931820,
+          "sha256": "e04f9cf2abc0f89f90dd09fe5f2b62430f62836cea08b5514fd073891b1bfff4"
+        },
+        "labels": {
+          "shape": [
+            230849
+          ],
+          "dtype": "uint8",
+          "bytes": 230977,
+          "sha256": "acc94122ce50f974511a8654f25639e4975b088386a27a278086590acc514bf6"
+        },
+        "allele_ids": {
+          "shape": [
+            230849
+          ],
+          "dtype": "int64",
+          "bytes": 1846920,
+          "sha256": "2622a1f8936f0c9a8fa1a320362777e7dbeb1c489632a422e33e73dc3877a71e"
+        },
+        "source_rows": {
+          "shape": [
+            230849
+          ],
+          "dtype": "int64",
+          "bytes": 1846920,
+          "sha256": "f5b25474790c0ff94449e58a2da2518e021fa9cd9cccc43c9c808592235bc315"
+        }
+      }
+    }
+  }
+}

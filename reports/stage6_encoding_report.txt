@@ -1,0 +1,46 @@
+DNA VARIANT HMM - STAGE 6 ENCODING REPORT
+============================================================
+Total records: 1,535,029
+Window size: 201
+Mutation centre: 100
+Statistical features: 27
+CNN channels: 13
+Nucleotide mapping: A=0, C=1, G=2, T=3
+
+TRAIN
+Records: 1,075,022
+Benign: 936,310
+Pathogenic: 138,712
+reference: [1075022, 201] | uint8
+alternate: [1075022, 201] | uint8
+features: [1075022, 27] | float32
+labels: [1075022] | uint8
+allele_ids: [1075022] | int64
+source_rows: [1075022] | int64
+
+VALIDATION
+Records: 229,158
+Benign: 199,423
+Pathogenic: 29,735
+reference: [229158, 201] | uint8
+alternate: [229158, 201] | uint8
+features: [229158, 27] | float32
+labels: [229158] | uint8
+allele_ids: [229158] | int64
+source_rows: [229158] | int64
+
+TEST
+Records: 230,849
+Benign: 201,791
+Pathogenic: 29,058
+reference: [230849, 201] | uint8
+alternate: [230849, 201] | uint8
+features: [230849, 27] | float32
+labels: [230849] | uint8
+allele_ids: [230849] | int64
+source_rows: [230849] | int64
+
+Encoded storage: 0.809 GB
+
+ENCODING STATUS: PASS
+Independent verification: REQUIRED

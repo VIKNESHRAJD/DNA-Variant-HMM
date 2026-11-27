@@ -1,0 +1,39 @@
+DNA VARIANT HMM - STAGE 6 VERIFICATION
+============================================================
+Total verified rows: 1,535,029
+
+TRAIN
+Verified rows: 1,075,022
+Benign: 936,310
+Pathogenic: 138,712
+CNN sample shape: [32, 201, 13]
+STATUS: PASS
+
+VALIDATION
+Verified rows: 229,158
+Benign: 199,423
+Pathogenic: 29,735
+CNN sample shape: [32, 201, 13]
+STATUS: PASS
+
+TEST
+Verified rows: 230,849
+Benign: 201,791
+Pathogenic: 29,058
+CNN sample shape: [32, 201, 13]
+STATUS: PASS
+
+Source CSV checksums: PASS
+Encoded array checksums: PASS
+Array dimensions and dtypes: PASS
+Nucleotide encoding comparison: PASS
+Statistical feature comparison: PASS
+Label alignment: PASS
+Allele identifier alignment: PASS
+Source row alignment: PASS
+Missing source rows: 0
+Duplicate source rows: 0
+Mutation position: PASS
+CNN batch construction: PASS
+
+FINAL STATUS: PASS
