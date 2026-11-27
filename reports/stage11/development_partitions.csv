@@ -1,0 +1,4 @@
+role,rows,groups,pathogenic,prevalence
+blend_selection,113510,1284,14798,0.13036736851378733
+calibration,58039,661,7718,0.13297954823480762
+threshold_selection,57609,674,7219,0.12531028137964553
