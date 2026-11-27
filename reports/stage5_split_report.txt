@@ -1,0 +1,64 @@
+DNA VARIANT HMM - STAGE 5 REPORT
+============================================================
+Input records: 1,535,029
+Exported records: 1,535,029
+Source SHA256: 49cad031a1bd593d1d515f0d3776dbab81ec608bd978663b0972ad044c4139d4
+Random seed: 42
+Search trials: 512
+Connected groups: 16,790
+Largest group: 19,504
+Repeated allele IDs: 0
+Assignment score: 0.00001629
+
+DATASET DISTRIBUTION
+
+TRAIN
+Records: 1,075,022
+Target percentage: 70.00%
+Actual percentage: 70.03%
+Benign: 936,310
+Pathogenic: 138,712
+Pathogenic rate: 12.90%
+Unique gene tokens: 11,950
+
+VALIDATION
+Records: 229,158
+Target percentage: 15.00%
+Actual percentage: 14.93%
+Benign: 199,423
+Pathogenic: 29,735
+Pathogenic rate: 12.98%
+Unique gene tokens: 2,656
+
+TEST
+Records: 230,849
+Target percentage: 15.00%
+Actual percentage: 15.04%
+Benign: 201,791
+Pathogenic: 29,058
+Pathogenic rate: 12.59%
+Unique gene tokens: 2,518
+
+PAIRWISE GENE OVERLAP
+Train-validation: 0
+Train-test: 0
+Validation-test: 0
+
+LEAKAGE AND INTEGRITY AUDIT
+shared_groups: 0
+shared_genes: 0
+shared_allele_ids: 0
+shared_sequences: 0
+genomic_overlap: 0
+duplicate_source_rows: 0
+missing_source_rows: 0
+wrong_split_column: 0
+wrong_split_assignment: 0
+wrong_group_assignment: 0
+total_count_mismatch: 0
+pairwise_gene_overlap: 0
+missing_class: 0
+
+Balance warning: NO
+
+FINAL STATUS: PASS
