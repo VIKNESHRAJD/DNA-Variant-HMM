@@ -1,0 +1,128 @@
+Weighted AP test PASS
+Classifier fitting pool: 36; HMM pool excluded: 12
+Validation records: 20
+Class counts: [18, 18]; weights: [1.0, 1.0]
+Stage 8 group partition provenance: PASS | Test dataset read: NO
+basic: device=cpu; parameters=8,377
+Epoch 1: train BCE=0.695647 | val AP=0.544349 | val AUC=0.350000 | stale=0
+basic: best epoch=1; best validation AP=0.544349
+FINAL TRAINING STATUS: PASS
+mutation: device=cpu; parameters=9,217
+Epoch 1: train BCE=0.692163 | val AP=0.768521 | val AUC=0.720000 | stale=0
+mutation: best epoch=1; best validation AP=0.768521
+FINAL TRAINING STATUS: PASS
+basic: validation AP=0.544349; AUC=0.350000
+mutation: validation AP=0.768521; AUC=0.720000
+STAGE 9 — CNN VALIDATION EVALUATION
+Matched fitting rows: 36
+Validation rows: 20
+Validation prevalence: 0.500000
+   model  average_precision  roc_auc  accuracy  balanced_accuracy  precision   recall       f1      mcc  threshold
+mutation           0.768521 0.720000  0.700000           0.700000   0.642857 0.900000 0.750000 0.436436   0.534827
+   basic           0.544349 0.350000  0.500000           0.500000   0.500000 1.000000 0.666667 0.000000   0.502523
+Mutation-aware minus basic AP: +0.224172
+Best CNN: mutation
+Validation-selected thresholds are exploratory.
+Test dataset evaluated: NO
+FINAL STATUS: PASS
+
+Classifier fitting pool: 36; HMM pool excluded: 12
+Validation records: 20
+Class counts: [18, 18]; weights: [1.0, 1.0]
+Stage 8 group partition provenance: PASS | Test dataset read: NO
+HMM alignment, Stage 9 checkpoint and train-only normalization: PASS
+Cached train: 36 x 96
+Cached validation: 20 x 96
+frozen_cnn: trainable parameters=8,577
+Epoch 1: train BCE=0.699164 | val AP=0.488419 | val AUC=0.340000 | stale=0
+frozen_cnn: best epoch=1; best validation AP=0.488419
+FINAL TRAINING STATUS: PASS
+frozen_hybrid: trainable parameters=8,577
+Epoch 1: train BCE=0.702804 | val AP=0.402292 | val AUC=0.220000 | stale=0
+frozen_hybrid: best epoch=1; best validation AP=0.402292
+FINAL TRAINING STATUS: PASS
+joint_cnn: trainable parameters=14,657
+Epoch 1: train BCE=0.699156 | val AP=0.488419 | val AUC=0.340000 | stale=0
+joint_cnn: best epoch=1; best validation AP=0.488419
+FINAL TRAINING STATUS: PASS
+joint_hybrid: trainable parameters=14,657
+Epoch 1: train BCE=0.702731 | val AP=0.402292 | val AUC=0.220000 | stale=0
+joint_hybrid: best epoch=1; best validation AP=0.402292
+FINAL TRAINING STATUS: PASS
+frozen_cnn: validation AP=0.488419; AUC=0.340000
+frozen_hybrid: validation AP=0.402292; AUC=0.220000
+joint_cnn: validation AP=0.488419; AUC=0.340000
+joint_hybrid: validation AP=0.402292; AUC=0.220000
+STAGE 10 — HYBRID VALIDATION EVALUATION
+Matched fitting rows: 36
+Validation rows: 20
+Validation prevalence: 0.500000
+        model  average_precision  roc_auc  balanced_accuracy  precision   recall       f1      mcc
+   frozen_cnn           0.488419 0.340000           0.550000   0.526316 1.000000 0.689655 0.229416
+    joint_cnn           0.488419 0.340000           0.550000   0.526316 1.000000 0.689655 0.229416
+frozen_hybrid           0.402292 0.220000           0.500000   0.500000 1.000000 0.666667 0.000000
+ joint_hybrid           0.402292 0.220000           0.500000   0.500000 1.000000 0.666667 0.000000
+frozen_hmm_gain: -0.086126
+joint_hmm_gain: -0.086126
+hybrid_finetuning_gain: +0.000000
+cnn_finetuning_gain: +0.000000
+Best overall: frozen_cnn
+Best hybrid: frozen_hybrid
+Validation-selected thresholds are exploratory.
+Test dataset evaluated: NO
+FINAL STATUS: PASS
+
+Classifier fitting pool: 36; HMM pool excluded: 12
+Validation records: 20
+Class counts: [18, 18]; weights: [1.0, 1.0]
+Stage 8 group partition provenance: PASS | Test dataset read: NO
+HMM alignment, Stage 9 checkpoint and train-only normalization: PASS
+PROVENANCE PASS | 13 existing models | device=cpu | test arrays not read
+validation: dummy predictions ready
+validation: logistic_regression predictions ready
+validation: random_forest predictions ready
+validation: hist_gradient_boosting predictions ready
+validation: statistical_matched predictions ready
+validation: hmm_only predictions ready
+validation: statistical_plus_hmm predictions ready
+validation: basic predictions ready
+validation: mutation predictions ready
+validation: frozen_cnn predictions ready
+validation: frozen_hybrid predictions ready
+validation: joint_cnn predictions ready
+validation: joint_hybrid predictions ready
+FROZEN PROTOCOL: 79049f1aa10257d3c69506ad3d61abe9d864dd08651eb228208c2e03dfc3acce | blend weight=0.60 | TEST NOT OPENED
+Test HMM: 20/20
+test: dummy predictions ready
+test: logistic_regression predictions ready
+test: random_forest predictions ready
+test: hist_gradient_boosting predictions ready
+test: statistical_matched predictions ready
+test: hmm_only predictions ready
+test: statistical_plus_hmm predictions ready
+test: basic predictions ready
+test: mutation predictions ready
+test: frozen_cnn predictions ready
+test: frozen_hybrid predictions ready
+test: joint_cnn predictions ready
+test: joint_hybrid predictions ready
+STAGE 11 — FROZEN HELD-OUT TEST EVALUATION
+Protocol SHA256: 79049f1aa10257d3c69506ad3d61abe9d864dd08651eb228208c2e03dfc3acce
+Test rows: 20
+Test groups: 10
+Pathogenic prevalence: 0.500000
+Largest group fraction: 0.100000
+Primary AP difference (joint hybrid − joint CNN): -0.007511 [-0.100094, +0.075851]
+Interval includes zero; no clear evidence of a difference
+Primary comparison prespecified; other comparisons exploratory.
+Bootstrap diagnostics: {'groups': 10, 'largest_group_fraction': 0.1, 'skipped_draws': 0, 'positive_groups': 10, 'negative_groups': 10}
+Interpret interval cautiously if there are few independent groups or a dominant group.
+Intervals conditional on trained models; do not capture training seed variation.
+Development validation was reused in prior stages; no independent development estimate claimed.
+Stage 7 uses full training split; later models use matched pool.
+Clinical calibration is not established.
+No test-based tuning performed.
+FINAL STATUS: PASS
+
+Frozen protocol reused; development not refitted
+SYNTHETIC END-TO-END PASS
