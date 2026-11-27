@@ -1,9 +1,11 @@
 # Python environment
 .venv/
 __pycache__/
+*.pyc
 *.py[cod]
 
 # Local datasets
+data/
 data/raw/
 data/processed/
 

@@ -1,0 +1,17 @@
+CLINVAR DATA QUALITY AUDIT
+original_summary_rows: 1,536,523
+missing_allele_id_rows: 0
+missing_gene_rows: 0
+invalid_label_rows: 0
+invalid_site_rows: 0
+valid_rows_before_consistency_check: 1,536,523
+repeated_rows_removed: 0
+ids_with_multiple_labels: 0
+ids_with_multiple_genes: 0
+inconsistent_allele_ids_excluded: 475
+summary_candidates: 1,535,573
+Valid rows before identifier checks: 1,536,523
+Candidate rows: 1,535,573
+Unique genes: 17,126
+Benign / likely benign (0): 1,338,043
+Pathogenic / likely pathogenic (1): 197,530

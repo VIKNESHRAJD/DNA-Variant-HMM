@@ -1,0 +1,19 @@
+DNA SEQUENCE CONSTRUCTION REPORT
+============================================================
+Input: data/processed/clinvar_alleles/matched_variants.csv
+Reference genome: data/raw/reference/hg38.fa
+Window size: 201
+Variant centre index: 100
+
+input_rows: 1,535,031
+verified_sequences: 1,535,029
+invalid_alleles: 0
+invalid_positions: 0
+missing_contig: 0
+window_out_of_bounds: 0
+wrong_window_length: 0
+ambiguous_sequence_bases: 2
+reference_base_mismatch: 0
+
+The output requires leakage checks and gene-disjoint splitting.
+REF/ALT windows are written in reference-genome orientation.

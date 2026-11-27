@@ -1,0 +1,20 @@
+CLINVAR ALLELE MATCHING REPORT
+original_summary_rows: 1,536,523
+missing_allele_id_rows: 0
+missing_gene_rows: 0
+invalid_label_rows: 0
+invalid_site_rows: 0
+valid_rows_before_consistency_check: 1,536,523
+repeated_rows_removed: 0
+ids_with_multiple_labels: 0
+ids_with_multiple_genes: 0
+inconsistent_allele_ids_excluded: 475
+summary_candidates: 1,535,573
+vcf_data_rows: 4,621,342
+vcf_rows_with_target_id: 1,535,569
+non_snv_or_multiallelic_target_rows: 526
+ambiguous_vcf_ids: 0
+usable_vcf_records: 1,535,043
+summary_ids_without_usable_vcf_match: 530
+coordinate_mismatches: 12
+matched_variants: 1,535,031
