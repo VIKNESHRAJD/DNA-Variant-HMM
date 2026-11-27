@@ -1,0 +1,17 @@
+{
+  "evaluation_split": "validation",
+  "primary_metric": "average_precision",
+  "best_learned_baseline": "hist_gradient_boosting",
+  "best_average_precision": 0.30590280036464834,
+  "dummy_average_precision": 0.12975763447053998,
+  "beats_dummy_ap": true,
+  "threshold_selection": "Maximum validation F1 for learned models",
+  "thresholds": {
+    "hist_gradient_boosting": 0.5667839688519032,
+    "random_forest": 0.5699641283609456,
+    "logistic_regression": 0.4792570173740387,
+    "dummy": 0.5
+  },
+  "encoding_manifest_sha256": "27b65504da96f53f21d4dd5b8751ec3417b2050da0ca6cb855dac5031086c4c9",
+  "test_evaluated": false
+}

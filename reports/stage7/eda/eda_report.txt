@@ -1,0 +1,24 @@
+DNA VARIANT HMM - STAGE 7 EDA
+============================================================
+Dataset used: TRAIN ONLY
+Training records: 1,075,022
+Features: 27
+Benign: 936,310
+Pathogenic: 138,712
+Benign weight: 0.574074
+Pathogenic weight: 3.875014
+Missing values: 0
+Highly correlated pairs: 3
+Constant features: []
+
+TOP FIVE EFFECT SIZES
+is_transition: -0.407487
+sub_C_to_A: 0.257160
+sub_G_to_T: 0.215607
+sub_A_to_G: -0.186074
+sub_T_to_C: -0.180403
+
+Validation feature analysis: NOT PERFORMED
+Test feature analysis: NOT PERFORMED
+Feature removal: NONE
+FINAL STATUS: PASS

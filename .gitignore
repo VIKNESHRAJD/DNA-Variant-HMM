@@ -18,3 +18,7 @@ results/
 
 # macOS
 .DS_Store
+
+# Trained machine learning models
+artifacts/
+*.joblib

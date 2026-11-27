@@ -1,0 +1,4 @@
+feature_1,feature_2,correlation,absolute_correlation
+delta_gc,delta_local_gc,0.9999999999897782,0.9999999999897782
+reference_gc,alternate_gc,0.9994166227448904,0.9994166227448904
+reference_local_gc,alternate_local_gc,0.9645463185536252,0.9645463185536252

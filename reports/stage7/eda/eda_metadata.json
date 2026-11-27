@@ -1,0 +1,43 @@
+{
+  "dataset": "train",
+  "training_rows": 1075022,
+  "feature_names": [
+    "sub_A_to_C",
+    "sub_A_to_G",
+    "sub_A_to_T",
+    "sub_C_to_A",
+    "sub_C_to_G",
+    "sub_C_to_T",
+    "sub_G_to_A",
+    "sub_G_to_C",
+    "sub_G_to_T",
+    "sub_T_to_A",
+    "sub_T_to_C",
+    "sub_T_to_G",
+    "is_transition",
+    "reference_gc",
+    "alternate_gc",
+    "delta_gc",
+    "reference_local_gc",
+    "alternate_local_gc",
+    "delta_local_gc",
+    "left_neighbor_A",
+    "left_neighbor_C",
+    "left_neighbor_G",
+    "left_neighbor_T",
+    "right_neighbor_A",
+    "right_neighbor_C",
+    "right_neighbor_G",
+    "right_neighbor_T"
+  ],
+  "class_counts": [
+    936310,
+    138712
+  ],
+  "class_weights": [
+    0.5740737576230095,
+    3.8750144183632274
+  ],
+  "correlation_threshold": 0.9,
+  "manifest_sha256": "27b65504da96f53f21d4dd5b8751ec3417b2050da0ca6cb855dac5031086c4c9"
+}

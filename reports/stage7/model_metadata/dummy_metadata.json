@@ -1,0 +1,50 @@
+{
+  "model": "dummy",
+  "parameters": {
+    "constant": null,
+    "random_state": null,
+    "strategy": "most_frequent"
+  },
+  "training_records": 1075022,
+  "training_class_counts": [
+    936310,
+    138712
+  ],
+  "training_seconds": 0.028591416999915964,
+  "features": [
+    "sub_A_to_C",
+    "sub_A_to_G",
+    "sub_A_to_T",
+    "sub_C_to_A",
+    "sub_C_to_G",
+    "sub_C_to_T",
+    "sub_G_to_A",
+    "sub_G_to_C",
+    "sub_G_to_T",
+    "sub_T_to_A",
+    "sub_T_to_C",
+    "sub_T_to_G",
+    "is_transition",
+    "reference_gc",
+    "alternate_gc",
+    "delta_gc",
+    "reference_local_gc",
+    "alternate_local_gc",
+    "delta_local_gc",
+    "left_neighbor_A",
+    "left_neighbor_C",
+    "left_neighbor_G",
+    "left_neighbor_T",
+    "right_neighbor_A",
+    "right_neighbor_C",
+    "right_neighbor_G",
+    "right_neighbor_T"
+  ],
+  "seed": 42,
+  "sklearn_version": "1.9.1",
+  "numpy_version": "2.5.5",
+  "python_version": "3.15.2",
+  "encoding_manifest_sha256": "27b65504da96f53f21d4dd5b8751ec3417b2050da0ca6cb855dac5031086c4c9",
+  "model_sha256": "0b589b98860ca84c825ba06f72b53d9f36e5a5138c37c9cbab6b0b7e26eccb53",
+  "model_size_bytes": 424
+}

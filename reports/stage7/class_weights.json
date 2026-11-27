@@ -1,0 +1,8 @@
+{
+  "computed_from": "train",
+  "class_0_weight": 0.5740737576230095,
+  "class_1_weight": 3.8750144183632274,
+  "training_prevalence": 0.12903177795431164,
+  "strategy": "balanced_class_weighting",
+  "resampling": false
+}

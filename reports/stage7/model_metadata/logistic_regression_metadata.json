@@ -1,0 +1,79 @@
+{
+  "model": "logistic_regression",
+  "parameters": {
+    "memory": null,
+    "steps": [
+      [
+        "scaler",
+        "StandardScaler()"
+      ],
+      [
+        "classifier",
+        "LogisticRegression(class_weight='balanced', max_iter=1000, random_state=42)"
+      ]
+    ],
+    "transform_input": null,
+    "verbose": false,
+    "scaler": "StandardScaler()",
+    "classifier": "LogisticRegression(class_weight='balanced', max_iter=1000, random_state=42)",
+    "scaler__copy": true,
+    "scaler__with_mean": true,
+    "scaler__with_std": true,
+    "classifier__C": 1.0,
+    "classifier__class_weight": "balanced",
+    "classifier__dual": false,
+    "classifier__fit_intercept": true,
+    "classifier__intercept_scaling": 1,
+    "classifier__l1_ratio": 0.0,
+    "classifier__max_iter": 1000,
+    "classifier__n_jobs": null,
+    "classifier__penalty": "deprecated",
+    "classifier__random_state": 42,
+    "classifier__solver": "lbfgs",
+    "classifier__tol": 0.0001,
+    "classifier__verbose": 0,
+    "classifier__warm_start": false
+  },
+  "training_records": 1075022,
+  "training_class_counts": [
+    936310,
+    138712
+  ],
+  "training_seconds": 0.280942249999498,
+  "features": [
+    "sub_A_to_C",
+    "sub_A_to_G",
+    "sub_A_to_T",
+    "sub_C_to_A",
+    "sub_C_to_G",
+    "sub_C_to_T",
+    "sub_G_to_A",
+    "sub_G_to_C",
+    "sub_G_to_T",
+    "sub_T_to_A",
+    "sub_T_to_C",
+    "sub_T_to_G",
+    "is_transition",
+    "reference_gc",
+    "alternate_gc",
+    "delta_gc",
+    "reference_local_gc",
+    "alternate_local_gc",
+    "delta_local_gc",
+    "left_neighbor_A",
+    "left_neighbor_C",
+    "left_neighbor_G",
+    "left_neighbor_T",
+    "right_neighbor_A",
+    "right_neighbor_C",
+    "right_neighbor_G",
+    "right_neighbor_T"
+  ],
+  "seed": 42,
+  "sklearn_version": "1.9.1",
+  "numpy_version": "2.5.5",
+  "python_version": "3.15.2",
+  "encoding_manifest_sha256": "27b65504da96f53f21d4dd5b8751ec3417b2050da0ca6cb855dac5031086c4c9",
+  "model_sha256": "de30fc4bd80d606e22f3dfad298cd5955f3b2d0d8d460139422fa87118b97fd9",
+  "model_size_bytes": 1588
+}

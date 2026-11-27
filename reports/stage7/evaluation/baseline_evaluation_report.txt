@@ -1,0 +1,22 @@
+DNA VARIANT HMM - STAGE 7 EVALUATION
+============================================================
+Evaluation split: VALIDATION
+Validation records: 229,158
+Pathogenic prevalence: 0.129758
+Primary selection metric: Average Precision
+
+                 model  average_precision  roc_auc  balanced_accuracy  precision   recall       f1      mcc
+hist_gradient_boosting           0.305903 0.736941           0.665642   0.272066 0.551169 0.364305 0.252897
+         random_forest           0.304068 0.732753           0.663127   0.273075 0.540979 0.362943 0.250870
+   logistic_regression           0.204040 0.639162           0.606909   0.188784 0.595124 0.286640 0.146140
+                 dummy           0.129758 0.500000           0.500000   0.000000 0.000000 0.000000 0.000000
+
+Best learned baseline: hist_gradient_boosting
+Best Average Precision: 0.305903
+Dummy Average Precision: 0.129758
+Beats dummy AP: True
+Selected threshold: 0.566784
+
+Selected-threshold metrics are exploratory.
+Test dataset evaluated: NO
+FINAL STATUS: PASS
