@@ -485,6 +485,6 @@ M.Sc. Data Science, Department of Mathematics
 SASTRA Deemed University  
 [GitHub profile](https://github.com/VIKNESHRAJD)
 
-Academic project submitted to **Dr. Vipin V**.
+Academic project 
 
 Acknowledgement to the NCBI ClinVar and UCSC Genome Browser teams for providing public genomic resources and to the maintainers of the open-source scientific Python ecosystem.
