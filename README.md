@@ -351,7 +351,7 @@ DNA-Variant-HMM/
 
 ### Environment setup
 
-The recorded Stage 10 experiment was run on a MacBook Air M5 with 16 GB unified memory using Python 3.15.2, JupyterLab and PyTorch MPS acceleration. CPU and CUDA are supported by the training scripts where compatible PyTorch installations are available. Use the original environment snapshots for reproducibility; package compatibility varies across Python versions and platforms.
+The recorded Stage 10 experiment was run using Python 3.15.2, JupyterLab and PyTorch MPS acceleration. CPU and CUDA are supported by the training scripts where compatible PyTorch installations are available. Use the original environment snapshots for reproducibility; package compatibility varies across Python versions and platforms.
 
 From the project root:
 
@@ -485,6 +485,6 @@ M.Sc. Data Science, Department of Mathematics
 SASTRA Deemed University  
 [GitHub profile](https://github.com/VIKNESHRAJD)
 
-Academic project submitted to **Dr. Vipin V**.
+Academic project 
 
 Acknowledgement to the NCBI ClinVar and UCSC Genome Browser teams for providing public genomic resources and to the maintainers of the open-source scientific Python ecosystem.
