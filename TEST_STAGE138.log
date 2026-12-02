@@ -1,0 +1,12 @@
+test_csv_disagreement (test_research_dashboard.Stage138ResearchTests.test_csv_disagreement) ... ok
+test_duplicate_model (test_research_dashboard.Stage138ResearchTests.test_duplicate_model) ... ok
+test_gain_mismatch (test_research_dashboard.Stage138ResearchTests.test_gain_mismatch) ... ok
+test_missing_report (test_research_dashboard.Stage138ResearchTests.test_missing_report) ... ok
+test_protocol_mismatch (test_research_dashboard.Stage138ResearchTests.test_protocol_mismatch) ... ok
+test_threshold_mismatch (test_research_dashboard.Stage138ResearchTests.test_threshold_mismatch) ... ok
+test_valid (test_research_dashboard.Stage138ResearchTests.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.063s
+
+OK

@@ -1,0 +1,30 @@
+test_calibration (test_stage139_verify.TestVerificationHelpers.test_calibration) ... ok
+test_canonical_digest (test_stage139_verify.TestVerificationHelpers.test_canonical_digest) ... ok
+test_decode (test_stage139_verify.TestVerificationHelpers.test_decode) ... ok
+test_timing_summary (test_stage139_verify.TestVerificationHelpers.test_timing_summary) ... ok
+test_batch_empty_state (test_streamlit_stage139.TestStreamlitUI.test_batch_empty_state) ... skipped 'Streamlit not installed; run locally'
+test_history_empty_temporary_database (test_streamlit_stage139.TestStreamlitUI.test_history_empty_temporary_database) ... skipped 'Streamlit not installed; run locally'
+test_overview_entrypoint (test_streamlit_stage139.TestStreamlitUI.test_overview_entrypoint) ... skipped 'Streamlit not installed; run locally'
+test_performance_missing_report (test_streamlit_stage139.TestStreamlitUI.test_performance_missing_report) ... skipped 'Streamlit not installed; run locally'
+test_single_requires_consent (test_streamlit_stage139.TestStreamlitUI.test_single_requires_consent) ... skipped 'Streamlit not installed; run locally'
+test_single_valid_synthetic_inference (test_streamlit_stage139.TestStreamlitUI.test_single_valid_synthetic_inference) ... skipped 'Streamlit not installed; run locally'
+test_uat_empty_and_consent_validation (test_streamlit_stage139.TestStreamlitUI.test_uat_empty_and_consent_validation) ... skipped 'Streamlit not installed; run locally'
+test_uat_valid_synthetic_submission (test_streamlit_stage139.TestStreamlitUI.test_uat_valid_synthetic_submission) ... skipped 'Streamlit not installed; run locally'
+test_xai_requires_prediction (test_streamlit_stage139.TestStreamlitUI.test_xai_requires_prediction) ... skipped 'Streamlit not installed; run locally'
+test_clear (test_uat_service.TestUAT.test_clear) ... ok
+test_comment_limit (test_uat_service.TestUAT.test_comment_limit) ... ok
+test_consent_required (test_uat_service.TestUAT.test_consent_required) ... ok
+test_csv_escape (test_uat_service.TestUAT.test_csv_escape) ... ok
+test_duplicate_and_persistence (test_uat_service.TestUAT.test_duplicate_and_persistence) ... ok
+test_empty_summary (test_uat_service.TestUAT.test_empty_summary) ... ok
+test_invalid_sus (test_uat_service.TestUAT.test_invalid_sus) ... ok
+test_outcomes_and_denominators (test_uat_service.TestUAT.test_outcomes_and_denominators) ... ok
+test_scores_extremes (test_uat_service.TestUAT.test_scores_extremes) ... ok
+test_task_validation (test_uat_service.TestUAT.test_task_validation) ... ok
+test_unattempted (test_uat_service.TestUAT.test_unattempted) ... ok
+test_withdrawal (test_uat_service.TestUAT.test_withdrawal) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.053s
+
+OK (skipped=9)
