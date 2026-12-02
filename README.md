@@ -12,8 +12,58 @@ An M.Sc. Data Science research project that investigates whether combining deep 
 
 > Academic research only. This model predicts associations with ClinVar variant classifications. It is not a clinical diagnostic tool and does not estimate an individual's risk of developing a disease.
 
+
+## GeneInsight AI — Molecular Observatory
+
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white) ![Research only](https://img.shields.io/badge/Research-only-0F766E)
+
+> Decode the genome. Explore the intelligence behind genetic variation.
+
+![Conceptual DNA and RNA molecular atlas](application/assets/molecular_atlas.svg)
+
+*Conceptual artwork, not an actual molecular reconstruction. RNA is a design motif; predictions support DNA SNVs only.*
+
+GeneInsight AI is the Stage 13 application layer of this research project. It uses the original fine-tuned `joint_hybrid` CNN–HMM, its frozen Stage 11 Platt calibrator and development-selected thresholds, with GRCh38 sequence extraction. The dark Molecular Observatory interface includes seven pages:
+
+| Workspace | Function |
+|---|---|
+| Overview | Research atlas and navigation |
+| Single variant | Verify GRCh38 REF/ALT and predict from paired 201-base windows |
+| Batch analysis | CSV or site-only VCF, at most 500 records / 2 MiB; row-level rejection and export |
+| Explainable AI | Three conditional Integrated Gradients contrasts and numerical verification |
+| Model performance | Read the actual saved Stage 11 results for 14 configurations and both operating points |
+| History & reports | Opt-in SQLite history, PDF/JSON/CSV downloads |
+| Usability study | Consent-based task observation, SUS scoring and aggregate analytics |
+
+### Run the existing application locally
+
+```bash
+cd ~/DataScience/DNA-Variant-HMM
+source .venv/bin/activate
+python -m pip check
+python scripts/stage140_release.py check --live --qa
+bash scripts/start_geneinsight.sh
+```
+
+Open http://127.0.0.1:8501. The default is dark; existing browser appearance preferences may override it. A fresh source clone requires the original trusted checkpoints, GRCh38 FASTA/index, validation examples and Stage 11 reports restored to their project-relative paths. See [the deployment guide](README_STAGE140.md) for the dependency list, private artifact inventory and reproducibility instructions. **No retraining is needed for deployment.**
+
+### Application verification
+
+```bash
+python -m unittest discover -s tests/ui -v
+python -m unittest discover -s tests/deployment -v
+python scripts/stage139_verify.py --samples 30 --repeats 3 --xai
+```
+
+Local test completion, benchmark numbers, final held-out values and participant outcomes must be reported from the actual saved outputs, not inferred from synthetic fixtures. The new deployment tests verify the inventory, checksum mismatch handling and path screening. See [release checklist](docs/FINAL_CHECKLIST.md), [UAT protocol](UAT_PROTOCOL.md) and [UAT report template](UAT_REPORT_TEMPLATE.md).
+
+### Safe demonstration
+
+Use the app on localhost with public demonstration variants, or share your screen. Local SQLite history and usability storage are unencrypted and shared by all sessions; this is not a public multi-user service. A static GitHub Pages portfolio may present methodology and approved screenshots, but cannot execute Streamlit inference. Cloud deployment requires separate isolation and security work.
+
 ## Table of contents
 
+- [GeneInsight AI — Molecular Observatory](#geneinsight-ai--molecular-observatory)
 - [Project overview](#project-overview)
 - [Problem statement and objectives](#problem-statement-and-objectives)
 - [Dataset and preprocessing](#dataset-and-preprocessing)
@@ -302,10 +352,17 @@ Expected output files include `reports/stage12/research_report.md`, `model_card.
 
 ## Project structure
 
-The following is the intended project layout based on the implemented stages. Local datasets, model binaries and some generated reports may be absent from a fresh Git clone.
+The following is the intended project layout after installing the Stage 140 overlay on the previous stages. Local datasets, model binaries and some generated reports may be absent from a fresh Git clone.
 
 ```text
 DNA-Variant-HMM/
+├── app.py                       # Streamlit entry point
+├── .streamlit/config.toml         # Dark theme / loopback configuration
+├── application/                  # Inference, XAI, UI, history and UAT
+├── scripts/                      # Benchmark and deployment helpers
+├── tests/                        # UI and release tests
+├── deployment/                   # Dependency list and ignore guidance
+├── docs/FINAL_CHECKLIST.md
 ├── data/                         # Local data (not tracked)
 │   ├── raw/
 │   └── processed/
@@ -351,7 +408,7 @@ DNA-Variant-HMM/
 
 ### Environment setup
 
-The recorded Stage 10 experiment was run using Python 3.15.2, JupyterLab and PyTorch MPS acceleration. CPU and CUDA are supported by the training scripts where compatible PyTorch installations are available. Use the original environment snapshots for reproducibility; package compatibility varies across Python versions and platforms.
+The recorded Stage 10 experiment was run on a MacBook Air M5 with 16 GB unified memory using Python 3.15.2, JupyterLab and PyTorch MPS acceleration. CPU and CUDA are supported by the training scripts where compatible PyTorch installations are available. Use the original environment snapshots for reproducibility; package compatibility varies across Python versions and platforms.
 
 From the project root:
 
@@ -424,8 +481,9 @@ Stage 11 requires explicit approval before the final test is opened. Review the 
 | 10 | Hybrid CNN–HMM fusion and matched ablation |
 | 11 | Model optimization, calibration and final evaluation |
 | 12 | Explainable AI and research documentation |
+| 13 | GeneInsight AI application, QA, UAT and local deployment |
 
-The project includes all twelve implementation stages. Stage 10 has recorded full-data validation outputs; Stage 11 completion was reported by the project author, while the final test and Stage 12 results require independent verification from the local reports.
+The project includes thirteen implementation stages; Stage 13 adds an application and deployment tooling. Local software acceptance and real-user evaluation remain to be verified. Stage 10 has recorded full-data validation outputs; Stage 11 completion was reported by the project author, while the final test and Stage 12 results require independent verification from the local reports.
 
 ## Reproducibility
 
@@ -485,6 +543,6 @@ M.Sc. Data Science, Department of Mathematics
 SASTRA Deemed University  
 [GitHub profile](https://github.com/VIKNESHRAJD)
 
-Academic project 
+Academic project submitted to **Dr. Vipin V**.
 
 Acknowledgement to the NCBI ClinVar and UCSC Genome Browser teams for providing public genomic resources and to the maintainers of the open-source scientific Python ecosystem.

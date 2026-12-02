@@ -25,3 +25,33 @@ artifacts/
 *.pt
 *.pth
 
+# GeneInsight local-only files
+/data/
+/artifacts/
+/.venv/
+/.stage138-backup/
+/.stage139-backup/
+/.stage140-backup*/
+/.biotheme-backup*/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.DS_Store
+.env
+.env.*
+.streamlit/secrets.toml
+*.sqlite3*
+*.db
+*.pt
+*.pth
+*.joblib
+*.npy
+*.npz
+*.fa
+*.fai
+*.fasta
+*.vcf
+*.vcf.gz
+# Local reports and UAT exports (keep approved aggregate research reports separately)
+/reports/stage13/
+/deployment/local/

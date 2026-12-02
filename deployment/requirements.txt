@@ -1,0 +1,19 @@
+# Direct dependencies for the known Stages 1–13 code; use the original lock
+# for reproduction. This is a portable dependency list, NOT a tested lock.
+numpy
+pandas
+scipy
+scikit-learn
+joblib
+threadpoolctl
+torch
+pyfaidx
+matplotlib
+plotly
+reportlab
+streamlit>=1.42
+jupyterlab
+ipykernel
+pytest
+requests
+tqdm

@@ -1,0 +1,12 @@
+test_inventory_and_tampering (test_stage140_release.ReleaseTests.test_inventory_and_tampering) ... ok
+test_inventory_path_traversal (test_stage140_release.ReleaseTests.test_inventory_path_traversal) ... ok
+test_protocol_hash_mismatch (test_stage140_release.ReleaseTests.test_protocol_hash_mismatch) ... ok
+test_safe_path_screening (test_stage140_release.ReleaseTests.test_safe_path_screening) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.011s
+
+OK
+
+Shell syntax: PASS
+Python syntax: PASS
