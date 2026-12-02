@@ -6,7 +6,7 @@
 ![Research](https://img.shields.io/badge/Domain-Bioinformatics-2563EB)
 ![Model](https://img.shields.io/badge/Architecture-CNN%20%2B%20HMM-6750A4)
 
-An M.Sc. Data Science research project that investigates whether combining deep learning with probabilistic sequence modelling improves the prediction of human single-nucleotide variant pathogenicity.
+An  Data Science research project that investigates whether combining deep learning with probabilistic sequence modelling improves the prediction of human single-nucleotide variant pathogenicity.
 
 **VIKNESHRAJ D** · M.Sc. Data Science · Department of Mathematics · SASTRA Deemed University
 
