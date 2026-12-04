@@ -1,6 +1,5 @@
 # GeneInsight AI — Stage 140 release and installation guide
 
-This is an overlay for the existing Stage 139 + BioTheme project, not a standalone clone or an installer for the earlier stages. No models, data, SQLite files, source under `src/`, Streamlit UI or frozen protocol are replaced. The archive replaces only the root README; back it up first. All commands are from the project root, with the existing virtual environment activated.
 
 ## 1. Install the release overlay
 
