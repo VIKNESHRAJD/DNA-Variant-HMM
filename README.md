@@ -21,7 +21,6 @@ An  Data Science research project that investigates whether combining deep learn
 
 ![Conceptual DNA and RNA molecular atlas](application/assets/molecular_atlas.svg)
 
-*Conceptual artwork, not an actual molecular reconstruction. RNA is a design motif; predictions support DNA SNVs only.*
 
 GeneInsight AI is the Stage 13 application layer of this research project. It uses the original fine-tuned `joint_hybrid` CNN–HMM, its frozen Stage 11 Platt calibrator and development-selected thresholds, with GRCh38 sequence extraction. The dark Molecular Observatory interface includes seven pages:
 
