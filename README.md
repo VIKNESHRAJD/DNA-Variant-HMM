@@ -56,10 +56,6 @@ python scripts/stage139_verify.py --samples 30 --repeats 3 --xai
 
 Local test completion, benchmark numbers, final held-out values and participant outcomes must be reported from the actual saved outputs, not inferred from synthetic fixtures. The new deployment tests verify the inventory, checksum mismatch handling and path screening. See [release checklist](docs/FINAL_CHECKLIST.md), [UAT protocol](UAT_PROTOCOL.md) and [UAT report template](UAT_REPORT_TEMPLATE.md).
 
-### Safe demonstration
-
-Use the app on localhost with public demonstration variants, or share your screen. Local SQLite history and usability storage are unencrypted and shared by all sessions; this is not a public multi-user service. A static GitHub Pages portfolio may present methodology and approved screenshots, but cannot execute Streamlit inference. Cloud deployment requires separate isolation and security work.
-
 ## Table of contents
 
 - [GeneInsight AI — Molecular Observatory](#geneinsight-ai--molecular-observatory)
